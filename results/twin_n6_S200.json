@@ -1,0 +1,32 @@
+{
+ "dense": {
+  "n_found": 100,
+  "overlap_twin_psi_median": 0.8998937606811523,
+  "overlap_twin_psi_mean": 0.8806629776954651,
+  "routed": 0.09999999403953552,
+  "net_fid_twin": 0.8644225597381592,
+  "net_fid_psi": 0.9633410573005676,
+  "ls_fid_twin": 0.8643674254417419,
+  "ls_fid_psi": 0.9303551912307739,
+  "map_fid_twin": 0.8798122406005859,
+  "map_fid_psi": 0.9776596426963806,
+  "gated_fid_twin": 0.8830869197845459,
+  "gated_fid_psi": 0.9745996594429016,
+  "routed_on_psi": 0.08999999612569809
+ },
+ "mps4": {
+  "n_found": 100,
+  "overlap_twin_psi_median": 0.9052178263664246,
+  "overlap_twin_psi_mean": 0.8868681192398071,
+  "routed": 0.08999999612569809,
+  "net_fid_twin": 0.8691841959953308,
+  "net_fid_psi": 0.9630475640296936,
+  "ls_fid_twin": 0.8696562647819519,
+  "ls_fid_psi": 0.9326731562614441,
+  "map_fid_twin": 0.8843637108802795,
+  "map_fid_psi": 0.9778112769126892,
+  "gated_fid_twin": 0.8878591656684875,
+  "gated_fid_psi": 0.9770672917366028,
+  "routed_on_psi": 0.08999999612569809
+ }
+}

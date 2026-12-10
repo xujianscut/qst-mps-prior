@@ -12,7 +12,7 @@ fig,ax=plt.subplots(1,2,figsize=(9,3.4))
 # (a) fidelity-to-true vs mismatch
 ax[0].plot(d,flow,'-o',color='#1f77b4',ms=5,label='MPS-flow (ours)')
 ax[0].plot(d,sup,'-^',color='#ff7f0e',ms=5,label='supervised amortized')
-ax[0].plot(d,mle,'--s',color='#d62728',ms=4,label='MPS-MLE')
+ax[0].plot(d,mle,'--s',color='#d62728',ms=4,label='MPS-LS')
 ax[0].set_xlabel('off-manifold mismatch $\\delta$'); ax[0].set_ylabel('fidelity to true state')
 ax[0].set_title('(a) Graceful degradation under prior mismatch'); ax[0].legend(frameon=False,fontsize=8.5); ax[0].set_ylim(0,1.02)
 # (b) hallucination probe: recon stays on manifold while truth leaves it

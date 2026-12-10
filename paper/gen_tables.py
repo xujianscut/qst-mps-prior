@@ -25,16 +25,16 @@ for n in NS:
 tab = r"""\begin{table}[tbp]
 \caption{Mean reconstruction fidelity on $200$ test states (shallow family, \texttt{local} design, independent
 measurement model, $S$ shots per setting; best in bold). All hyperparameters are chosen on a separate validation
-set. ``Warm start'' is MLE initialized at the network output ($\lambda=0$); ``family prior'' replaces the
+set. ``Warm start'' is LS initialized at the network output ($\lambda=0$); ``family prior'' replaces the
 network's estimate in the penalty by the family's mean state; ``gated'' applies the $\chi^2$ gate of
-section~\ref{sec:gate}. The last two columns give the paired difference MAP$-$MLE with its standard error in
+section~\ref{sec:gate}. The last two columns give the paired difference MAP$-$LS with its standard error in
 units of $10^{-3}$, and the fraction of test states on which MAP is better.}
 \label{tab:main}
 \centering
 \small
 \begin{tabular}{rrcccccccc}
 \toprule
-$n$ & $S$ & network & MLE & warm start & family prior & MAP & gated & MAP$-$MLE (SE) & wins \\
+$n$ & $S$ & network & LS & warm start & family prior & MAP & gated & MAP$-$LS (SE) & wins \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -56,7 +56,7 @@ tab = r"""\begin{table}[tbp]
 \caption{Integrity controls and the role of the design ($S=200$, $200$ test states). Top: the network against
 a prior-only guess (normalized mean of the training states, no measurements) and a shuffled control (the
 network applied to another test state's record), \texttt{local} design. Bottom, $n=6$: designs with $k$
-observables covered by $m$ settings; MLE, network and MAP as in table~\ref{tab:main}. The network columns in
+observables covered by $m$ settings; LS, network and MAP as in table~\ref{tab:main}. The network columns in
 the two blocks come from separately trained networks and agree to $0.01$.}
 \label{tab:controls}
 \centering
@@ -72,7 +72,7 @@ $n$ & $k$ & network & prior-only & shuffled & network $-$ prior-only \\
 \vspace{6pt}
 \begin{tabular}{lccccccc}
 \toprule
-design ($n=6$) & $k$ & $m$ & prior-only & shuffled & MLE & network & MAP \\
+design ($n=6$) & $k$ & $m$ & prior-only & shuffled & LS & network & MAP \\
 \midrule
 """ + "\n".join(drow) + r"""
 \bottomrule
@@ -96,9 +96,9 @@ for n in [6, 10]:
     if n == 6: srow.append(r"\midrule")
 tab = r"""\begin{table}[tbp]
 \caption{Distribution shift (networks trained at $S=200$ on spread $0.6$; $200$ states per row). Fidelity of
-the network, MLE, MAP and the $\chi^2$-gated estimator; fraction of states the gate routes to MLE; and
+the network, LS, MAP and the $\chi^2$-gated estimator; fraction of states the gate routes to LS; and
 coverage ($\%$, nominal $90$) of intervals for the held-out observables, with multipliers calibrated in
-distribution: the network's conformalized dropout ensemble, and fixed-scale intervals around MLE, MAP and
+distribution: the network's conformalized dropout ensemble, and fixed-scale intervals around LS, MAP and
 the gated estimate. The ensemble's in-distribution row is measured on a second in-distribution set.}
 \label{tab:shift}
 \centering
@@ -106,7 +106,7 @@ the gated estimate. The ensemble's in-distribution row is measured on a second i
 \begin{tabular}{rlccccc|cccc}
 \toprule
  & & \multicolumn{4}{c}{fidelity} & & \multicolumn{4}{c}{coverage (\%)} \\
-$n$ & test condition & network & MLE & MAP & gated & to MLE & ens. & MLE & MAP & gated \\
+$n$ & test condition & network & LS & MAP & gated & to LS & ens. & LS & MAP & gated \\
 \midrule
 """ + "\n".join(srow) + r"""
 \bottomrule
@@ -136,7 +136,7 @@ fixed-scale for the others) and the range of empirical coverage over the four in
 \small
 \begin{tabular}{rccccccc}
 \toprule
-$n$ & observables & prior-only & network & MLE & MAP & shadows ($9S$) & shadows ($90S$) \\
+$n$ & observables & prior-only & network & LS & MAP & shadows ($9S$) & shadows ($90S$) \\
 \midrule
 """ + "\n".join(orow_mae) + r"""
 \bottomrule
@@ -145,7 +145,7 @@ $n$ & observables & prior-only & network & MLE & MAP & shadows ($9S$) & shadows 
 \vspace{6pt}
 \begin{tabular}{rccccc}
 \toprule
-$n$ & ensemble & network (fixed) & MLE (fixed) & MAP (fixed) & coverage (\%) \\
+$n$ & ensemble & network (fixed) & LS (fixed) & MAP (fixed) & coverage (\%) \\
 \midrule
 """ + "\n".join(orow_w) + r"""
 \bottomrule
@@ -153,7 +153,7 @@ $n$ & ensemble & network (fixed) & MLE (fixed) & MAP (fixed) & coverage (\%) \\
 \end{table}
 """
 open(os.path.join(O, 'tab_obs.tex'), 'w').write(tab)
-print("basis n6: MAP maeH %.4f, MLE %.4f, net %.4f | direct n6 %.4f n10 %.4f" % (bm['map']['maeH'], bm['mle']['maeH'], bm['net']['maeH'], mb6['direct']['maeH'], mb10['direct']['maeH']))
+print("basis n6: MAP maeH %.4f, LS %.4f, net %.4f | direct n6 %.4f n10 %.4f" % (bm['map']['maeH'], bm['mle']['maeH'], bm['net']['maeH'], mb6['direct']['maeH'], mb10['direct']['maeH']))
 print("written:", [f for f in os.listdir(O) if f.startswith('tab_')])
 
 # ---------------- second family (disordered Ising ground states) ----------------
@@ -180,7 +180,7 @@ hyperparameters chosen on a validation set. Columns as in tables~\ref{tab:contro
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{rrcccccccccc}
 \toprule
-$n$ & $S$ & prior-only & shuffled & network & MLE & warm & family & MAP & gated & MAP$-$MLE (SE) & wins \\
+$n$ & $S$ & prior-only & shuffled & network & LS & warm & family & MAP & gated & MAP$-$LS (SE) & wins \\
 \midrule
 """ + "\n".join(irow) + r"""
 \bottomrule
@@ -190,5 +190,5 @@ $n$ & $S$ & prior-only & shuffled & network & MLE & warm & family & MAP & gated 
 open(os.path.join(O, 'tab_ising.tex'), 'w').write(tab)
 for n in NS:
     g = J(f"gate_chi2_n{n}_S200_q0.9_tfim.json")
-    print(f"ising gate n={n}: " + " | ".join(f"{x['kind']}={x['val']}: to-MLE {x['gated_frac']*100:.0f}% mle {x['mle_fid']:.3f} map {x['map_fid']:.3f} gated {x['gated_fid']:.3f} cov mle/map/gated {x['mle_cov']*100:.0f}/{x['map_cov']*100:.0f}/{x['gated_cov']*100:.0f}" for x in g['rows']))
+    print(f"ising gate n={n}: " + " | ".join(f"{x['kind']}={x['val']}: to-LS {x['gated_frac']*100:.0f}% mle {x['mle_fid']:.3f} map {x['map_fid']:.3f} gated {x['gated_fid']:.3f} cov mle/map/gated {x['mle_cov']*100:.0f}/{x['map_cov']*100:.0f}/{x['gated_cov']*100:.0f}" for x in g['rows']))
 print("written tab_ising.tex")

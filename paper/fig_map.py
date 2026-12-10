@@ -1,10 +1,10 @@
-"""Main figure: fidelity vs shots per setting for n=6,8,10 (network, MLE, MAP). Reads rescue JSONs; asserts inputs."""
+"""Main figure: fidelity vs shots per setting for n=6,8,10 (network, LS, MAP). Reads rescue JSONs; asserts inputs."""
 import json, os, sys, math
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 D, out = sys.argv[1], sys.argv[2]
 NS, SS = [6, 8, 10], [20, 50, 100, 200]
 C = {'map': '#2a78d6', 'mle': '#eb6834', 'net': '#1baf7a'}   # categorical slots 1-3 (validated all-pairs)
-LAB = {'map': 'MAP refinement', 'mle': 'tuned MLE', 'net': 'network alone'}
+LAB = {'map': 'MAP refinement', 'mle': 'tuned LS', 'net': 'network alone'}
 MK = {'map': dict(marker='o', mfc=C['map']), 'mle': dict(marker='s', mfc='white'), 'net': dict(marker='^', mfc='white')}
 plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'axes.spines.top': False, 'axes.spines.right': False})
 fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.5), sharey=True)
