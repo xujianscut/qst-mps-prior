@@ -80,7 +80,7 @@ tab = r"""\begin{table}[tbp]
 independent Gaussian measurement model of section~\ref{sec:setting}, $S$ shots per setting of the
 \texttt{local} design; $200$ test states, hyperparameters and gate threshold chosen on $200$ validation states.
 Columns: training time of the network in minutes on one A6000 (parameter counts are given in the text); fidelity
-of the network; LS; the best classical fit among LS, WLS and NLL (each direct or two-stage, as in
+of the network; LS; the best classical fit among LS (direct), WLS and NLL (each direct or two-stage, as in
 table~\ref{tab:baselines}), which is the variance-weighted fit in every row (W direct, W2 two-stage);
 MAP with the fixed family prior of section~\ref{sec:scale} (fam., shallow family only); MAP; the gated
 estimator; MAP minus the best classical fit with its standard error ($10^{-3}$) and win rate; compute per state
