@@ -48,10 +48,13 @@ Section numbers refer to the revised manuscript.
 | `scaling_baselines.py` | weighted and Gaussian likelihood fits, nearest-neighbour prior, n up to 32 and bond dimension 4 by native MPS contraction, gate with the best classical fit as fallback (sections 7.5, 7.7 and 7.9) |
 | `multinomial.py` | multinomial likelihood on bitstring records, alone and as the data term of MAP (section 7.7) |
 | `euclidean_penalty.py` | Euclidean coordinate penalty in place of the fidelity penalty (section 7.7) |
+| `penalty_bond_mismatch.py` | the same comparison when the network outputs bond dimension 2 and the fit uses bond dimension 4 (section 7.7) |
+| `family_prior_large.py` | fixed family prior (an MPS fitted to the training family) against MAP with the network prior, n = 16 to 32 (section 7.9, table 7) |
 | `simultaneous_coverage.py` | marginal and simultaneous conformal coverage for held-out observables (section 7.6) |
 | `design_twins.py` | states that reproduce the measured expectations within shot noise (section 7.8) |
 | `hardware_sampler.py` | acquisition of the `ibm_pittsburgh` records with `SamplerV2` (section 7.10) |
 | `hardware_eval.py` | all estimators and the gate on those records at 200 and 1000 shots, and the gate on the earlier records (section 7.10) |
+| `hardware_eval_extended.py` | MAP against LS and the selected classical fit, MAP on 200 shots against the classical fits on 1000, and agreement of 200-shot reconstructions with the held-out 800 shots (section 7.10, table 8) |
 | `hardware_map.py` | network, LS and MAP on the earlier `ibm_aachen` records |
 | `cost.py` | per-state compute of the network, LS and MAP |
 | `ising_family_scan.py` | diversity, entanglement and gap of candidate disordered Ising families |
@@ -69,6 +72,9 @@ python experiments/scaling_baselines.py --n 16 --shots 200                     #
 python experiments/scaling_baselines.py --n 10 --chi 4 --family deep2 --shots 200
 python experiments/multinomial.py   --n 6
 python experiments/hardware_eval.py 6,10,16,24,32
+python experiments/hardware_eval_extended.py 6,10,16,24,32
+python experiments/family_prior_large.py --n 16 --shots 200          # also --n 16 --shots 50, --n 24, --n 32, --n 10
+python experiments/penalty_bond_mismatch.py --n 10                   # and --n 16
 mkdir -p out
 python paper/gen_tables.py results out && python paper/gen_rev_tables.py results out
 python paper/fig_map.py results out/fig_map.pdf && python paper/fig_scale.py results out
@@ -79,14 +85,19 @@ Network checkpoints are not included; they are created on first use:
 * `map_refine.py` trains the networks at n = 6, 8, 10 and must run first for `gate.py`, `euclidean_penalty.py`,
   `simultaneous_coverage.py` and `design_twins.py` (`--meas basis` for `multinomial.py`).
 * `scaling_baselines.py` reuses those networks when they exist and trains the others.
-* `hardware_eval.py` needs both the networks and the `big_n{n}_chi2_shallow_S200.json` files for its sizes. The
-  classical fits in it are averaged over five random initializations.
+* `hardware_eval.py` and `hardware_eval_extended.py` need both the networks and the
+  `big_n{n}_chi2_shallow_S200.json` files for its sizes. The classical fits in them are averaged over five random
+  initializations.
+* `family_prior_large.py` and `penalty_bond_mismatch.py` reuse the networks and the validation selections of
+  `scaling_baselines.py` and recompute LS, the selected classical fit and MAP on the same records, so their rows
+  are paired with table 7.
 
 Result files are named `rescue_n{n}_{design}_S{shots}[_basis][_seed{k}][_tfim].json` (MAP study),
 `gate_chi2_n{n}_S{shots}_q0.9[_tfim].json`, `cond_*.json` (network alone), `mle_*.json` (LS study),
 `big_n{n}_chi{chi}_{family}_S{shots}.json` (stronger baselines, scaling and shifts; the `_logfid` file is the
 per-site loss variant), `lik_*.json` (multinomial), `ridge.json` (Euclidean penalty), `simul.json`
-(simultaneous coverage), `twin_*.json` (design twins) and `hweval.json` (hardware).
+(simultaneous coverage), `twin_*.json` (design twins), `hweval.json` and `hweval2.json` (hardware),
+`fam_big_*.json` (family prior at larger n) and `chimis_*.json` (penalty under bond-dimension mismatch).
 
 ## Format of the `ibm_pittsburgh` records
 
